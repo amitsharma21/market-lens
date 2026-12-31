@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local data & DB (never commit live downloaded caches)
+data/*.db
+data/*.sqlite
+data/*.parquet
+!evals/fixtures/*.csv
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+.vite/
+
+# OS / Editor
+.DS_Store
+.env
+*.log
