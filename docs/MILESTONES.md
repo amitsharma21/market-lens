@@ -13,11 +13,11 @@ No fake deadlines—move to the next milestone **only when every Definition of D
 **Goal:** Reliable, on-demand cached, quality-checked Daily candles (5-year default window) + clean `1W`/`1M` resampling for **Indian NSE** stocks.
 - [x] Python `.venv` + `pytest` + `ruff` configured (`pyproject.toml`) — *Python 3.11 via `uv`*
 - [x] `MarketDataProvider` protocol + `yfinance` adapter
-- [ ] SQLite repository with lazy per-ticker fetch + incremental sync (fetch only missing newer dates!)
+- [x] SQLite repository with lazy per-ticker fetch + incremental sync (fetch only missing newer dates!)
 - [x] Data-quality checker (missing dates, NaN, `high < low`, zero-volume flags)
-- [ ] `Daily -> Weekly / Monthly` resampler + unit tests
-- [ ] Benchmark index mapping (`NSE -> ^NSEI`, fetched once and reused)
-- **Done when:** CLI fetches `RELIANCE.NS`, `TCS.NS`, and `^NSEI` into SQLite, second run hits cache cleanly, and `make check` passes.
+- [x] `Daily -> Weekly / Monthly` resampler + unit tests
+- [x] Benchmark index mapping (`NSE -> ^NSEI`, fetched once and reused)
+- [x] **Done when:** CLI fetches `RELIANCE.NS`, `TCS.NS`, and `^NSEI` into SQLite, second run hits cache cleanly, and `make check` passes.
 
 ## M2 — Pure Indicator & Level Engine (`backend/indicators/`)
 **Goal:** Hand-written, transparent, unit-tested math for the 5 core indicators.
