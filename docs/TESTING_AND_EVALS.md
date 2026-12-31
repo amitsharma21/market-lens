@@ -37,7 +37,7 @@ Unit tests prove our code doesn't crash. **Evals prove our rules match reality.*
   - `absorption` (huge volume, tiny body at key level)
   - `counter_tide` Daily signal fighting Weekly trend
   - `gap_shock` earnings/news gap
-  - `index_override` (stock dropped simply because `SPY`/`^NSEI` tanked)
+  - `index_override` (stock dropped simply because `^NSEI` tanked)
   - **Negative ("quiet") controls:** Boring normal days that must **NOT** fire false alarms
 - **Runner (`make eval`):** Prints per-case pass/fail, aggregate accuracy, and exact diffs whenever we tweak thresholds in `backend/signals/config.py`.
 

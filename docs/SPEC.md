@@ -6,10 +6,9 @@
 ---
 
 ## 1. Core User Flow (v1)
-1. Pick a stock ticker:
-   - **US stocks/ETFs** (e.g., `AAPL`, `MSFT`, `NVDA`, `SPY`) → benchmark index: **`SPY`** (S&P 500 ETF)
-   - **Indian NSE stocks** (e.g., `RELIANCE.NS`, `TCS.NS`, `INFY.NS`) → benchmark index: **`^NSEI`** (Nifty 50)
-2. Default chart opens on **Daily (`1D`)** candles, with toggles for **Weekly (`1W`)** and **Monthly (`1M`)** (resampled cleanly from Daily data).
+1. Pick an **Indian NSE** stock ticker (e.g., `RELIANCE.NS`, `TCS.NS`, `INFY.NS`) — benchmark index: **`^NSEI`** (Nifty 50). *(US/other markets are intentionally deferred from v1; our provider adapter makes adding them later easy.)*
+2. Default fetch is **on-demand only** (never bulk-downloading all NSE stocks): **5 years of Daily (`1D`) OHLCV** rows (`date, open, high, low, close, adj_close, volume`) — roughly **~1,250 rows (~100 KB) per stock**, cached in SQLite and updated incrementally.
+3. Default chart opens on **Daily (`1D`)** candles, with toggles for **Weekly (`1W`)** and **Monthly (`1M`)** (resampled cleanly from Daily data).
 3. Chart displays **only 5 non-redundant elements** (toggleable so the screen stays clean):
    - `SMA 50` & `SMA 200` (medium & long trend)
    - `Support / Resistance` zones (past-only swing clusters)
@@ -31,6 +30,8 @@
 
 ## 2. Explicit Non-Goals (v1)
 To stay focused and honest, v1 will **NOT** include:
+- **No US / global markets in v1** (focus strictly on NSE + `^NSEI` first)
+- **No bulk universe scraping** (only fetch tickers the owner explicitly asks for)
 - Buy/sell alerts, trading recommendations, or "AI price prediction"
 - Live streaming ticks or intraday (`1m`/`5m`/`15m`/`1h`) charts
 - Automated order execution or broker logins
@@ -74,7 +75,7 @@ Using a **volatility-adjusted move** (`1.5 × ATR(14)` at date `t` — fair acro
 | `bear_trap` | Bear Trap / Liquidity Sweep | Spiked below support, left lower wick `>= 50%` of range **or** snapped back above support within `1–3` days |
 | `absorption` | Absorption / Churn | `Volume >= 2.0 × avg` **and** candle body `<= 0.5 × ATR` at a key level |
 | `gap_shock` | Gap Shock | `|Open_t - Close_{t-1}| >= 1.5 × ATR` |
-| `index_override` | Broad Market Override | Benchmark index (`SPY` / `^NSEI`) moved `>= 1.5%` in the *outcome* direction on trigger day (or same direction over `t+10` explaining a stock setup failure) |
+| `index_override` | Broad Market Override | Benchmark index (`^NSEI` — Nifty 50) moved `>= 1.5%` in the *outcome* direction on trigger day (or same direction over `t+10` explaining a stock setup failure) |
 | `counter_tide` | Fighting the Big Tide | Daily signal opposes the `Weekly` trend (`UP` vs `DOWN`) |
 
 *(Note: `bull_trap` and `bear_trap` confirmations over `1–3` post-trigger candles are strictly classified inside the **Outcome/Footprint** layer, never inside the `as_of_date` signal trigger itself.)*
@@ -82,7 +83,7 @@ Using a **volatility-adjusted move** (`1.5 × ATR(14)` at date `t` — fair acro
 ---
 
 ## 4. Success Criteria for v1
-- Load any US or Indian NSE stock in under ~3 seconds (cached locally in SQLite after first fetch).
+- Load any requested Indian NSE stock in under ~3 seconds on first fetch (and `< 100 ms` from local SQLite cache afterward).
 - Zero look-ahead violations (`make test` enforces this automatically).
 - Frozen eval suite (`make eval`) passes with transparent precision/failure reporting on at least **15 hand-labeled real historical cases**.
 - The owner understands every indicator formula, signal rule, and footprint label well enough to explain them out loud without jargon.

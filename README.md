@@ -1,6 +1,6 @@
 # Market Lens
 
-A free, local **Theory vs. Reality** technical analysis learning tool for US and Indian (NSE) stocks.
+A free, local **Theory vs. Reality** technical analysis learning tool for **Indian (NSE)** stocks.
 
 Instead of blindly dumping 20 indicators, Market Lens:
 1. Draws a small, clean set of lines (`SMA 50/200`, `Support/Resistance`, `RSI 14`, `Volume baseline`, `ATR 14`) using **past-only data**.

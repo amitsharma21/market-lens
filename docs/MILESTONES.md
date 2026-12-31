@@ -10,14 +10,14 @@ No fake deadlines—move to the next milestone **only when every Definition of D
 - [ ] **Owner review:** Confirm default thresholds in `SPEC.md`, stack in `ADR-001`, and non-goals.
 
 ## M1 — Data Foundation (`backend/data/`)
-**Goal:** Reliable, cached, quality-checked Daily candles + clean `1W`/`1M` resampling for US and NSE stocks.
+**Goal:** Reliable, on-demand cached, quality-checked Daily candles (5-year default window) + clean `1W`/`1M` resampling for **Indian NSE** stocks.
 - [ ] Python `.venv` + `pytest` + `ruff` configured (`pyproject.toml`)
 - [ ] `MarketDataProvider` protocol + `yfinance` adapter
-- [ ] SQLite repository with incremental sync (fetch only missing newer dates!)
+- [ ] SQLite repository with lazy per-ticker fetch + incremental sync (fetch only missing newer dates!)
 - [ ] Data-quality checker (missing dates, NaN, `high < low`, zero-volume flags)
 - [ ] `Daily -> Weekly / Monthly` resampler + unit tests
-- [ ] Benchmark index auto-mapping (`US -> SPY`, `NSE -> ^NSEI`)
-- **Done when:** CLI fetches `AAPL`, `RELIANCE.NS`, `SPY`, `^NSEI` into SQLite, second run hits cache cleanly, and `make check` passes.
+- [ ] Benchmark index mapping (`NSE -> ^NSEI`, fetched once and reused)
+- **Done when:** CLI fetches `RELIANCE.NS`, `TCS.NS`, and `^NSEI` into SQLite, second run hits cache cleanly, and `make check` passes.
 
 ## M2 — Pure Indicator & Level Engine (`backend/indicators/`)
 **Goal:** Hand-written, transparent, unit-tested math for the 5 core indicators.
@@ -38,7 +38,7 @@ No fake deadlines—move to the next milestone **only when every Definition of D
 - [ ] `t+5 / t+10 / t+20` outcome scorer (`Followed Through` / `Failed` / `Choppy`)
 - [ ] Observable footprint detector (`volume_shocker`, `low_volume_break`, `bull_trap`, `bear_trap`, `absorption`, `gap_shock`, `index_override`, `counter_tide`)
 - [ ] Deterministic plain-English 4-card explanation templates
-- [ ] Frozen `evals/fixtures/` (15+ real labeled cases across US & NSE stocks, including quiet "no-signal" cases) + `evals/run.py`
+- [ ] Frozen `evals/fixtures/` (15+ real labeled cases across NSE stocks, including quiet "no-signal" cases) + `evals/run.py`
 - **Done when:** `make check` (including `make eval`) runs cleanly and prints honest precision/failure stats.
 
 ## M4 — Backend API (`backend/app/`)
@@ -46,12 +46,12 @@ No fake deadlines—move to the next milestone **only when every Definition of D
 - [ ] Pydantic response schemas (`schemas.py`)
 - [ ] `/api/health`, `/api/chart/{symbol}`, `/api/analysis/{symbol}`, `/api/scorecard/{symbol}`
 - [ ] API contract tests via FastAPI `TestClient`
-- **Done when:** You can inspect JSON for `AAPL` and `RELIANCE.NS` via Swagger UI (`/docs`) and all tests pass.
+- **Done when:** You can inspect JSON for `RELIANCE.NS` via Swagger UI (`/docs`) and all tests pass.
 
 ## M5 — Clean Interactive UI (`frontend/`)
 **Goal:** Calm, uncluttered chart interface you actually enjoy using.
 - [ ] React + TypeScript + Vite + TradingView `lightweight-charts`
-- [ ] Top bar: ticker picker (with US/NSE presets), `1D / 1W / 1M` toggle, **Scorecard pill**
+- [ ] Top bar: ticker picker (with NSE presets like `RELIANCE.NS`, `TCS.NS`, `INFY.NS`), `1D / 1W / 1M` toggle, **Scorecard pill**
 - [ ] Main chart: candlesticks + toggleable `SMA 50/200`, `S/R zones`, `Volume`, `RSI` + outcome-colored signal dots
 - [ ] Right panel: clean 4-card **Theory vs. Reality** breakdown on dot click
 - [ ] `tsc --noEmit` wired into `make check`

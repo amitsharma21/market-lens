@@ -91,7 +91,7 @@ market-lens/
 ---
 
 ## 4. Core SQLite Tables (Initial)
-- `symbols` (`symbol` PK, `market` [`US`/`NSE`], `benchmark_symbol`, `name`, `currency`, `last_synced_at`)
+- `symbols` (`symbol` PK, `market` [`NSE`], `benchmark_symbol` [`^NSEI`], `name`, `currency` [`INR`], `last_synced_at`)
 - `candles_daily` (`symbol`, `date` composite PK, `open`, `high`, `low`, `close`, `adj_close`, `volume`)
 - `events` *(reserved for future earnings/notes — empty in M1–M4)*: (`id` PK, `symbol`, `date`, `kind`, `note`)
 
