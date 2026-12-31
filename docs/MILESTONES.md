@@ -11,7 +11,7 @@ No fake deadlines—move to the next milestone **only when every Definition of D
 
 ## M1 — Data Foundation (`backend/data/`)
 **Goal:** Reliable, on-demand cached, quality-checked Daily candles (5-year default window) + clean `1W`/`1M` resampling for **Indian NSE** stocks.
-- [ ] Python `.venv` + `pytest` + `ruff` configured (`pyproject.toml`)
+- [x] Python `.venv` + `pytest` + `ruff` configured (`pyproject.toml`) — *Python 3.11 via `uv`*
 - [ ] `MarketDataProvider` protocol + `yfinance` adapter
 - [ ] SQLite repository with lazy per-ticker fetch + incremental sync (fetch only missing newer dates!)
 - [ ] Data-quality checker (missing dates, NaN, `high < low`, zero-volume flags)
